@@ -1,0 +1,28 @@
+[tool.poetry]
+name = "verbatim-transcription"
+version = "2.0.0"
+description = "Open-source medical transcription system using Whisper and Hugging Face models to convert patient-doctor recordings into structured clinical notes."
+authors = ["VerbatimAI Contributors"]
+readme = "README.md"
+license = "MIT"
+repository = "https://github.com/yourusername/verbatim-transcription"
+
+[tool.poetry.dependencies]
+python = "^3.8"
+transformers = "^4.36.0"
+accelerate = "^0.25.0"
+torch = "^2.2.0"
+pydub = "^0.25.1"
+python-dotenv = "^1.0.1"
+thefuzz = "^0.22.1"
+ffmpeg-python = "^0.2.0"
+sentencepiece = "^0.1.99"
+protobuf = "^4.25.0"
+
+
+[tool.poetry.group.dev.dependencies]
+ipykernel = "^6.29.5"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

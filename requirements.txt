@@ -1,0 +1,14 @@
+torch==2.2.2
+transformers>=4.36.0
+accelerate>=0.25.0
+openai-whisper==20231117
+pydub==0.25.1
+python-dotenv==1.0.1
+boto3==1.26.118
+flask==3.0.3
+numpy==1.24.4
+ffmpeg-python
+thefuzz
+pandas
+sentencepiece
+protobuf
