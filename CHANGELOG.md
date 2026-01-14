@@ -5,11 +5,10 @@
 - ICD codes now being pulled from local csv.
 
 ## v1.3.0
-- Added `gpt-4o` to transcription service.
-    - Tested and more cost efffective [x]
-- Added `CC_HPI` to transcription output.
-- Added `utils/file_io_utils.py` for more dynamic text handling.
-- Added `notebooks/test_correction` to test changes simply/locally.
+- Migrated to open-source Hugging Face models for transcription correction
+- Added `CC_HPI` to transcription output
+- Added `utils/file_io_utils.py` for more dynamic text handling
+- Added `notebooks/test_correction` to test changes simply/locally
 
 ## v0.3.0
 - Added / Fixing Startup support using git and ssh

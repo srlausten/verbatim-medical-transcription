@@ -16,11 +16,10 @@ _pipe = None
 
 
 def get_llm_pipeline():
-    """
-    Lazy-load and cache the Hugging Face model pipeline.
+    """Lazy-load and cache the Hugging Face model pipeline.
 
     Returns:
-        pipeline: Hugging Face text generation pipeline
+        Hugging Face text generation pipeline for medical transcription correction.
     """
     global _model, _tokenizer, _pipe
 
@@ -75,15 +74,17 @@ def get_llm_pipeline():
 
 
 def correct_transcription(transcription):
-    """
-    Corrects a dermatology medical transcription and generates structured
-    notes in JSON format using a local Hugging Face model.
+    """Corrects a dermatology medical transcription and generates structured notes.
 
-    Parameters:
-    transcription (str): The raw medical transcription text.
+    Uses a local Hugging Face model to process raw transcription text into
+    structured JSON format following medical documentation standards.
+
+    Args:
+        transcription (str): The raw medical transcription text from audio.
 
     Returns:
-    dict: The structured notes as a dictionary.
+        dict: The structured notes as a dictionary containing patient info,
+            diagnoses, symptoms, treatments, and medications.
     """
     # Build the prompt with instruction formatting
     system_message = "You are a medical assistant specialized in dermatology."
@@ -171,14 +172,16 @@ Please output only valid JSON following the schema above."""
 import json
 
 def post_process_transcription(notes):
-    """
-    Post-processes the structured notes to add ICD codes and RxNorm codes.
+    """Post-processes structured notes to add medical coding.
 
-    Parameters:
-    notes (dict or str): The structured notes as a dictionary or a JSON string.
+    Adds ICD-10 diagnostic codes and RxNorm medication codes to the
+    transcription notes for standardized medical documentation.
+
+    Args:
+        notes (dict or str): The structured notes as a dictionary or JSON string.
 
     Returns:
-    dict: The updated structured notes with ICD and RxNorm codes added.
+        dict: The updated structured notes with ICD and RxNorm codes added.
     """
     # If notes is a string, try to parse it as JSON
     if isinstance(notes, str):
