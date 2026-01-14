@@ -6,32 +6,9 @@ AI-powered medical transcription system that converts dermatology visit recordin
 
 > **Note:** This repository contains the backend transcription engine. The iOS app is maintained separately.
 
-## ⚠️ Important Disclaimers
+## ⚠️ Note
 
-**THIS SOFTWARE IS NOT HIPAA COMPLIANT AND IS PROVIDED FOR RESEARCH/EDUCATIONAL PURPOSES ONLY.**
-
-- ❌ **NOT for production medical use** without proper compliance review
-- ❌ **NOT HIPAA compliant** - does not include required safeguards for Protected Health Information (PHI)
-- ❌ **NOT validated** for clinical decision-making or medical diagnosis
-- ❌ **Dermatology-specific** - not tested or validated for other medical specialties
-- ❌ **No warranty** - use at your own risk
-
-**By using this software, you acknowledge:**
-1. This is experimental software for research and development purposes
-2. You are responsible for ensuring HIPAA compliance if handling real patient data
-3. The developers assume no liability for misuse, data breaches, or medical errors
-4. This software should not be used in production healthcare environments without:
-   - Proper security audits
-   - HIPAA compliance implementation
-   - Clinical validation
-   - Legal and regulatory approval
-
-**For production healthcare use, you must implement:**
-- End-to-end encryption for data in transit and at rest
-- Proper access controls and audit logging
-- HIPAA-compliant data storage and handling
-- Business Associate Agreements (BAAs) with all vendors
-- Regular security assessments and penetration testing
+This is a research project for dermatology transcription. Not intended for production healthcare use without additional security and compliance measures.
 
 ## Overview
 
@@ -130,6 +107,4 @@ This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md
 
 ## Disclaimer
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-**This software is not intended for use in production healthcare environments without proper compliance, security, and validation measures in place.**
+This software is provided as-is for research purposes. It has been tested for dermatology transcription specifically. If you plan to use this with real patient data, you'll need to implement proper security, HIPAA compliance, and clinical validation on your end.
