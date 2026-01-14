@@ -1,12 +1,20 @@
-# Verbatim Transcription
+# Verbatim Medical Transcription
 
-This project processes audio files from dermatology visits, transcribes the content, corrects the transcription, validates RxNorm codes, and uploads the results to an AWS S3 bucket using an Amazon EC2 instance.
+AI-powered medical transcription system that converts dermatology visit recordings into structured clinical notes with automated medical coding.
+
+![Demo](demo.gif)
+
+> **Note:** This repository contains the backend transcription engine. The iOS app is maintained separately.
+
+## Overview
+
+This system processes audio files from dermatology visits, transcribes the content using OpenAI Whisper, structures the transcription using open-source language models, validates medical codes (ICD-10, RxNorm), and uploads the results to AWS S3.
 
 ## Installation
 
 ### Clone the Repository:
 ```bash
-git clone https://github.com/srlausten/verbatim-transcription.git
+git clone https://github.com/yourusername/verbatim-transcription.git
 cd verbatim-transcription
 ```
 
@@ -15,23 +23,23 @@ To deploy this application on an Amazon EC2 instance, follow these steps:
 
 1. **Launch an Amazon Linux 2 EC2 instance.**
 2. **Connect to your instance via SSH.**
-3. **Upload or create the `startup.sh` script to your EC2 instance, ensuring it is executable:**
+3. **Set your repository URL and run the setup script:**
    ```bash
+   export REPO_URL='git@github.com:yourusername/verbatim-transcription.git'
    chmod +x startup.sh
-   ./startup.sh
+   sudo bash startup.sh
    ```
 
-This script will install Python 3.9, set up a virtual environment, install Nginx, and configure all necessary services to run the application automatically.
+This script will install Python 3.11, set up a virtual environment, install Nginx, and configure all necessary services to run the application automatically.
 
 ### Local Setup Using Pyenv and Poetry (Optional):
 If you wish to set up the project locally or on a different type of server:
 
-1. **Install pyenv:**
+1. **Install Python 3.11:**
    ```bash
-   curl https://pyenv.run | bash
-   exec "$SHELL"
-   pyenv install 3.9.6
-   pyenv global 3.9.6
+   # Use your system's package manager or pyenv
+   pyenv install 3.11.7
+   pyenv global 3.11.7
    ```
 
 2. **Install Poetry:**
@@ -48,11 +56,22 @@ If you wish to set up the project locally or on a different type of server:
 
 ## Configuration
 
-### AWS Configuration:
-Ensure your AWS credentials are configured to allow access to necessary AWS services:
+### Environment Variables
+
+Create a `.env` file based on `.env.example`:
+
 ```bash
-aws configure
+cp .env.example .env
 ```
+
+Configure the following:
+- `HF_MODEL_NAME`: Hugging Face model for transcription correction (default: mistralai/Mistral-7B-Instruct-v0.2)
+- `HF_TOKEN`: Your Hugging Face API token (for gated models)
+- `DEVICE`: Inference device (cuda, cpu, or mps)
+- `AWS_S3_BUCKET`: Your S3 bucket name
+- `AWS_ACCESS_KEY_ID`: AWS access key
+- `AWS_SECRET_ACCESS_KEY`: AWS secret key
+- `AWS_DEFAULT_REGION`: AWS region
 
 ## Deployment
 
